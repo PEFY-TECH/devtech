@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pefy.tech/schemas/agent-fabric/event-envelope.schema.json",
+  "title": "PEFY Agent Collaboration Event Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "trace_id",
+    "run_id",
+    "tenant_id",
+    "project_id",
+    "source_runtime",
+    "target_capability",
+    "task",
+    "idempotency_key",
+    "security_classification",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "trace_id": {"type": "string", "minLength": 16, "maxLength": 128},
+    "run_id": {"type": "string", "minLength": 8, "maxLength": 128},
+    "tenant_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "project_id": {"type": "string", "minLength": 1, "maxLength": 256},
+    "source_runtime": {
+      "type": "string",
+      "enum": [
+        "metaflow-omega",
+        "crewai",
+        "deer-flow",
+        "n8n",
+        "openclaw",
+        "agent-zero",
+        "agentscope",
+        "autoagent",
+        "autogpt",
+        "voltagent",
+        "evoagent",
+        "archon",
+        "suna",
+        "nemoclaw",
+        "human"
+      ]
+    },
+    "target_capability": {
+      "type": "string",
+      "enum": [
+        "deep_research",
+        "team_collaboration",
+        "deterministic_automation",
+        "specialist_selection",
+        "memory",
+        "coding",
+        "analysis",
+        "review",
+        "approval",
+        "experimental_autonomy"
+      ]
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "input"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1, "maxLength": 256},
+        "input": {},
+        "expected_output_schema": {"type": ["object", "null"]},
+        "deadline": {"type": ["string", "null"], "format": "date-time"},
+        "priority": {"type": "integer", "minimum": 0, "maximum": 100, "default": 50}
+      }
+    },
+    "idempotency_key": {"type": "string", "minLength": 16, "maxLength": 256},
+    "security_classification": {
+      "type": "string",
+      "enum": ["public", "internal", "confidential", "restricted"]
+    },
+    "context_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 1024},
+      "maxItems": 256,
+      "default": []
+    },
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1, "maxLength": 1024},
+      "maxItems": 256,
+      "default": []
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "status"],
+      "properties": {
+        "required": {"type": "boolean"},
+        "status": {"type": "string", "enum": ["not_required", "pending", "approved", "rejected"]},
+        "approved_by": {"type": ["string", "null"], "maxLength": 256},
+        "approved_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

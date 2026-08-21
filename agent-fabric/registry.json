@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.1",
+  "fabric": {
+    "name": "PEFY Agent Collaboration Fabric",
+    "control_plane": "MƐTAPEFYON Ω / MƐTAFLOW Ω",
+    "owner": "PEFY-TECH",
+    "policy": "Install broadly, execute selectively, interoperate through governed adapters, fail closed on privileged actions.",
+    "default_event_bus": "nats",
+    "default_state_store": "postgres",
+    "default_cache_lock": "redis",
+    "default_ingress": "nginx",
+    "interop": ["MCP", "HTTP/JSON", "event-envelope"],
+    "execution_rule": "Only the minimum required orchestrators are active for a task. Heavy runtimes remain installed but cold unless selected."
+  },
+  "components": [
+    {
+      "id": "crewai",
+      "repo": "https://github.com/PEFY-TECH/crewAI.git",
+      "tier": "core",
+      "role": "collaborative crews and deterministic flows",
+      "mode": "embedded-or-service",
+      "interface": ["python", "cli", "MCP", "HTTP-adapter"],
+      "always_on": false,
+      "required": true
+    },
+    {
+      "id": "deer-flow",
+      "repo": "https://github.com/PEFY-TECH/deer-flow.git",
+      "tier": "core",
+      "role": "deep exploration, sub-agents, sandbox execution, research flow",
+      "mode": "service",
+      "interface": ["HTTP", "MCP", "skills"],
+      "always_on": false,
+      "required": true
+    },
+    {
+      "id": "agency-agents",
+      "repo": "https://github.com/PEFY-TECH/agency-agents.git",
+      "tier": "core",
+      "role": "specialist agent catalog and cross-tool personas",
+      "mode": "catalog",
+      "interface": ["agent-markdown", "installers"],
+      "always_on": false,
+      "required": true
+    },
+    {
+      "id": "claude-mem",
+      "repo": "https://github.com/PEFY-TECH/claude-mem.git",
+      "tier": "core",
+      "role": "memory adapter and contextual continuity",
+      "mode": "adapter",
+      "interface": ["memory-adapter"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "n8n-workflows",
+      "repo": "https://github.com/PEFY-TECH/n8n-workflows.git",
+      "tier": "core",
+      "role": "deterministic business workflow automation",
+      "mode": "workflow-catalog",
+      "interface": ["HTTP", "webhooks"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "openclaw",
+      "repo": "https://github.com/PEFY-TECH/openclaw.git",
+      "tier": "extended",
+      "role": "agent runtime and tool execution",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "clawteam-openclaw",
+      "repo": "https://github.com/PEFY-TECH/ClawTeam-OpenClaw.git",
+      "tier": "extended",
+      "role": "multi-agent claw team coordination",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "openclaw-mission-control",
+      "repo": "https://github.com/PEFY-TECH/openclaw-mission-control.git",
+      "tier": "extended",
+      "role": "mission-control surface for claw-family runtimes",
+      "mode": "service",
+      "interface": ["HTTP", "agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "nemoclaw",
+      "repo": "https://github.com/PEFY-TECH/NemoClaw.git",
+      "tier": "extended",
+      "role": "specialized claw-family runtime adapter",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "agent-zero",
+      "repo": "https://github.com/PEFY-TECH/agent-zero.git",
+      "tier": "extended",
+      "role": "general autonomous agent runtime",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "agent-s",
+      "repo": "https://github.com/PEFY-TECH/Agent-S.git",
+      "tier": "extended",
+      "role": "computer-use and GUI agent runtime",
+      "mode": "adapter",
+      "interface": ["agent-runtime", "computer-use"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "mini-agent",
+      "repo": "https://github.com/PEFY-TECH/Mini-Agent.git",
+      "tier": "extended",
+      "role": "lightweight low-resource agent runtime",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "agentscope",
+      "repo": "https://github.com/PEFY-TECH/agentscope.git",
+      "tier": "extended",
+      "role": "multi-agent development/runtime adapter",
+      "mode": "adapter",
+      "interface": ["python"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "openagent",
+      "repo": "https://github.com/PEFY-TECH/openagent.git",
+      "tier": "extended",
+      "role": "open agent runtime adapter",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "openagents",
+      "repo": "https://github.com/PEFY-TECH/openagents.git",
+      "tier": "extended",
+      "role": "multi-agent network and collaboration runtime",
+      "mode": "adapter",
+      "interface": ["agent-runtime", "network"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "autoagent",
+      "repo": "https://github.com/PEFY-TECH/AutoAgent.git",
+      "tier": "extended",
+      "role": "autonomous agent experimentation and specialist delegation",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "autogpt",
+      "repo": "https://github.com/PEFY-TECH/AutoGPT.git",
+      "tier": "extended",
+      "role": "autonomous workflow/runtime adapter",
+      "mode": "adapter",
+      "interface": ["agent-runtime", "HTTP"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "voltagent",
+      "repo": "https://github.com/PEFY-TECH/voltagent.git",
+      "tier": "extended",
+      "role": "agent framework/runtime adapter",
+      "mode": "adapter",
+      "interface": ["typescript"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "evoagent",
+      "repo": "https://github.com/PEFY-TECH/evoagent.git",
+      "tier": "extended",
+      "role": "agent evolution/optimization adapter",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "archon",
+      "repo": "https://github.com/PEFY-TECH/Archon.git",
+      "tier": "extended",
+      "role": "agent builder and knowledge-oriented runtime",
+      "mode": "adapter",
+      "interface": ["agent-runtime", "MCP"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "archon-agent-builder",
+      "repo": "https://github.com/PEFY-TECH/Archon-agent-builder.git",
+      "tier": "extended",
+      "role": "agent creation and scaffolding support",
+      "mode": "tooling",
+      "interface": ["agent-builder"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "suna",
+      "repo": "https://github.com/PEFY-TECH/suna.git",
+      "tier": "extended",
+      "role": "general-purpose agent platform adapter",
+      "mode": "service",
+      "interface": ["HTTP"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "deepflow",
+      "repo": "https://github.com/PEFY-TECH/DeepFlow.git",
+      "tier": "extended",
+      "role": "flow-oriented experimental runtime candidate",
+      "mode": "adapter",
+      "interface": ["agent-runtime"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "code-puppy",
+      "repo": "https://github.com/PEFY-TECH/code_puppy.git",
+      "tier": "extended",
+      "role": "coding agent runtime candidate",
+      "mode": "tooling",
+      "interface": ["coding-agent"],
+      "always_on": false,
+      "required": false
+    },
+    {
+      "id": "genai-agents",
+      "repo": "https://github.com/PEFY-TECH/GenAI_Agents.git",
+      "tier": "extended",
+      "role": "agent examples and reusable implementation inventory",
+      "mode": "reference",
+      "interface": ["examples", "patterns"],
+      "always_on": false,
+      "required": false
+    }
+  ],
+  "routing": {
+    "deep_research": ["deer-flow", "crewai"],
+    "team_collaboration": ["crewai", "agency-agents"],
+    "deterministic_automation": ["n8n-workflows", "crewai"],
+    "specialist_selection": ["agency-agents"],
+    "memory": ["claude-mem"],
+    "computer_use": ["agent-s"],
+    "agent_network": ["openagents"],
+    "low_resource_agent": ["mini-agent"],
+    "claw_team": ["clawteam-openclaw", "openclaw"],
+    "coding_agent": ["code-puppy", "agency-agents"],
+    "agent_building": ["archon-agent-builder", "archon"],
+    "experimental_autonomy": ["agent-zero", "autoagent", "autogpt", "evoagent"],
+    "default_fallback": ["crewai", "deer-flow"]
+  },
+  "governance": {
+    "tenant_isolation": true,
+    "project_isolation": true,
+    "least_privilege": true,
+    "human_approval_for_privileged_actions": true,
+    "idempotency_required": true,
+    "trace_id_required": true,
+    "evidence_required_for_release_claims": true,
+    "council_review_for_major_changes": true,
+    "reference_repositories_are_not_runtime_services": true,
+    "duplicate_forks_are_not_started_concurrently": true
+  }
+}

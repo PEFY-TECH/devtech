@@ -1,0 +1,49 @@
+name: Agent Fabric CI
+
+on:
+  pull_request:
+    paths:
+      - "agent-fabric/**"
+      - ".github/workflows/agent-fabric-ci.yml"
+  push:
+    branches:
+      - main
+      - "feat/pefy-agent-collaboration-fabric"
+    paths:
+      - "agent-fabric/**"
+      - ".github/workflows/agent-fabric-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  static-and-routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate JSON documents
+        run: |
+          python -m json.tool agent-fabric/registry.json >/dev/null
+          python -m json.tool agent-fabric/event-envelope.schema.json >/dev/null
+
+      - name: Validate shell syntax
+        run: |
+          bash -n agent-fabric/bootstrap.sh
+          bash -n agent-fabric/verify.sh
+
+      - name: Test deterministic collaboration routing
+        working-directory: agent-fabric
+        run: python -m unittest -v test_router.py
+
+      - name: Validate Docker Compose model
+        env:
+          PEFY_POSTGRES_PASSWORD: ci-validation-only
+        run: docker compose -f agent-fabric/compose.yaml config >/dev/null
+
+      - name: Validate Nginx configuration
+        run: |
+          docker run --rm \
+            -v "$PWD/agent-fabric/nginx.conf:/etc/nginx/nginx.conf:ro" \
+            nginx:1.28-alpine nginx -t
